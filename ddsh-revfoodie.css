@@ -18,7 +18,7 @@
   isolation: isolate;
   font-family: "Bai Jamjuree", sans-serif;
   color: var(--fdpopup-text);
-  background-image:var(--fdpopup-bg);
+  background-image: var(--fdpopup-bg);
   background-size: cover;
   background-position: center var(--fdpopup-bg-y, 50%);
   background-repeat: no-repeat;
@@ -261,10 +261,10 @@ label[for="fdpopup-photo-3"] {
   font-size: 25px;
 }
 
-.fdpopup-actions-left { 
-  display: flex; 
-  align-items: center; 
-  gap: 10px; 
+.fdpopup-actions-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .fdpopup-heart {
@@ -353,6 +353,7 @@ label[for="fdpopup-photo-3"] {
   border-radius: 2px;
   background: var(--fdpopup-paper);
   transform: rotate(45deg);
+  pointer-events: none;
 }
 
 .fdpopup-info-head {
@@ -430,7 +431,6 @@ label[for="fdpopup-photo-3"] {
 .fdpopup-score-list {
   position: relative;
   z-index: 2;
-
   margin-top: 12px;
   padding-top: 10px;
   border-top: 1px solid rgba(90, 54, 32, 0.1);
@@ -438,12 +438,10 @@ label[for="fdpopup-photo-3"] {
 
 .fdpopup-score-list div {
   padding: 3px 0;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-
   font-size: 13px;
 }
 
@@ -464,10 +462,29 @@ label[for="fdpopup-photo-3"] {
 }
 
 .fdpopup-description {
+  width: 100%;
+  min-width: 0;
+  max-height: var(--fdpopup-review-height, 220px);
   margin: 9px 0 0;
+  display: block;
+  position: relative;
+  z-index: 2;
   color: #625249;
   font-size: 13px;
   line-height: 1.65;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fdpopup-description::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .fdpopup-tags {
@@ -559,7 +576,6 @@ label[for="fdpopup-photo-3"] {
   background: rgba(255, 255, 255, 0.11);
 }
 
-
 @media (max-width: 620px) {
 
   .fdpopup-wrap {
@@ -588,7 +604,6 @@ label[for="fdpopup-photo-3"] {
     width: 100%;
     min-width: 0;
     max-width: 430px;
-
     order: 1;
   }
 
@@ -649,7 +664,6 @@ label[for="fdpopup-photo-3"] {
   }
 
 }
-
 
 @media (max-width: 380px) {
 
