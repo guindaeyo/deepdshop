@@ -1,6 +1,8 @@
 .ddsrpw-wrap,
 .ddsrpw-wrap *{
 box-sizing:border-box;
+font-variant-numeric:lining-nums proportional-nums!important;
+font-feature-settings:"lnum" 1,"onum" 0,"pnum" 1!important;
 }
 
 .ddsrpw-wrap{
@@ -24,9 +26,13 @@ background:var(--rw-bg);
 overflow:hidden;
 }
 
-.ddsrpw-header{
+.ddsrpw-wrap .ddsrpw-header{
 width:100%;
 margin:0 0 35px;
+padding:0;
+background:transparent;
+border:0;
+box-shadow:none;
 text-align:center;
 }
 
@@ -38,24 +44,33 @@ gap:10px;
 width:100%;
 max-width:390px;
 margin:0 auto 8px;
-font-family:'DM Mono',monospace;
-font-size:9px;
+font-family:var(--rw-font-en);
+font-size:10px;
+font-weight:400;
 line-height:1.5;
-letter-spacing:.7px;
+letter-spacing:.6px;
 color:var(--rw-subtext);
 }
 
 .ddsrpw-heading{
-font-family:'Cormorant Garamond',serif;
-font-size:clamp(34px,7cqw,53px);
-font-weight:600;
-line-height:1;
-letter-spacing:-1.7px;
+font-family:var(--rw-font-en);
+font-size:clamp(32px,6.5cqw,49px);
+font-weight:400;
+font-style:normal;
+line-height:1.1;
+letter-spacing:-1.5px;
+text-transform:uppercase;
 color:var(--rw-title);
 }
 
-.ddsrpw-heading i{
-font-weight:500;
+.ddsrpw-wrap .ddsrpw-heading i{
+font-family:inherit!important;
+font-size:inherit!important;
+font-weight:inherit!important;
+font-style:normal!important;
+line-height:inherit!important;
+letter-spacing:inherit;
+vertical-align:baseline!important;
 color:var(--rw-accent);
 }
 
@@ -66,11 +81,11 @@ justify-content:center;
 gap:12px;
 margin:13px auto 0;
 max-width:390px;
-font-family:'DM Mono',monospace;
-font-size:9px;
+font-family:var(--rw-font-en);
+font-size:10px;
 font-weight:400;
 line-height:1.5;
-letter-spacing:1.5px;
+letter-spacing:2px;
 color:var(--rw-subtext);
 white-space:nowrap;
 }
@@ -136,11 +151,11 @@ min-width:0;
 }
 
 .ddsrpw-script{
-font-family:'Cormorant Garamond',serif;
-font-size:29px;
-font-style:italic;
-font-weight:500;
-line-height:1;
+font-family:var(--rw-font-en);
+font-size:25px;
+font-style:normal;
+font-weight:400;
+line-height:1.1;
 letter-spacing:-.8px;
 color:var(--rw-accent);
 overflow-wrap:anywhere;
@@ -148,8 +163,9 @@ overflow-wrap:anywhere;
 
 .ddsrpw-tiny{
 margin-top:5px;
-font-family:'DM Mono',monospace;
-font-size:8px;
+font-family:var(--rw-font-en);
+font-size:9px;
+font-weight:400;
 line-height:1.5;
 letter-spacing:.8px;
 color:var(--rw-subtext);
@@ -228,11 +244,12 @@ padding:14px 16px 15px;
 }
 
 .ddsrpw-character-name{
-font-family:'Cormorant Garamond',serif;
-font-size:clamp(24px,4.8cqw,34px);
-font-weight:600;
-line-height:1.05;
-letter-spacing:-.5px;
+font-family:var(--rw-font-en);
+font-size:clamp(24px,4.6cqw,32px);
+font-weight:400;
+font-style:normal;
+line-height:1.15;
+letter-spacing:-1px;
 color:var(--rw-title);
 overflow-wrap:anywhere;
 }
@@ -243,14 +260,15 @@ align-items:center;
 flex-wrap:wrap;
 gap:7px 10px;
 margin-top:10px;
+font-family:var(--rw-font-en),'Bai Jamjuree',sans-serif;
 font-size:12px;
 line-height:1.4;
 color:var(--rw-text);
 }
 
 .ddsrpw-species span:first-child{
-font-family:'DM Mono',monospace;
-font-size:8px;
+font-family:var(--rw-font-en);
+font-size:9px;
 letter-spacing:1px;
 color:var(--rw-accent);
 border-right:1px solid var(--rw-line);
@@ -300,21 +318,28 @@ display:none;
 
 .ddsrpw-days{
 margin:4px 0 2px;
-font-family:'Cormorant Garamond',serif;
+font-family:var(--rw-font-en);
 font-size:clamp(37px,7cqw,53px);
-font-weight:600;
-line-height:.95;
+font-weight:400;
+line-height:1;
 letter-spacing:-2px;
 color:var(--rw-accent);
 }
 
-.ddsrpw-days i{
-font-weight:400;
+.ddsrpw-wrap .ddsrpw-days i{
+font-family:inherit!important;
+font-size:inherit!important;
+font-weight:inherit!important;
+line-height:inherit!important;
+font-style:italic;
+vertical-align:baseline!important;
 }
 
 .ddsrpw-year-caption{
 margin:9px 0 13px;
-font-size:12px;
+font-family:var(--rw-font-en);
+font-size:13px;
+font-weight:400;
 line-height:1.5;
 color:var(--rw-text);
 }
@@ -326,8 +351,8 @@ justify-content:space-between;
 gap:10px;
 padding-top:8px;
 border-top:1px solid var(--rw-border);
-font-family:'DM Mono',monospace;
-font-size:9px;
+font-family:var(--rw-font-en);
+font-size:10px;
 letter-spacing:.7px;
 color:var(--rw-subtext);
 }
@@ -363,8 +388,8 @@ gap:10px;
 width:100%;
 margin:0;
 padding:15px 16px;
-font-family:'DM Mono',monospace;
-font-size:10px;
+font-family:var(--rw-font-en);
+font-size:11px;
 line-height:1.2;
 color:var(--rw-title);
 }
@@ -440,19 +465,21 @@ padding:14px 16px 15px;
 .ddsrpw-wrapped-title{
 margin:0;
 padding:0;
-font-family:'Cormorant Garamond',serif;
-font-size:27px;
-font-weight:600;
-line-height:1.05;
+font-family:var(--rw-font-en);
+font-size:26px;
+font-weight:400;
+font-style:normal;
+line-height:1.15;
 color:var(--rw-title);
-letter-spacing:-.5px;
+letter-spacing:-.8px;
 overflow-wrap:anywhere;
 }
 
 .ddsrpw-wrapped-caption{
 margin-top:5px;
 margin-bottom:17px;
-font-size:12px;
+font-family:var(--rw-font-en);
+font-size:13px;
 line-height:1.5;
 color:var(--rw-text);
 overflow-wrap:anywhere;
@@ -466,8 +493,8 @@ gap:10px;
 margin-top:auto;
 padding-top:10px;
 border-top:1px solid var(--rw-line);
-font-family:'DM Mono',monospace;
-font-size:8px;
+font-family:var(--rw-font-en);
+font-size:9px;
 line-height:1.5;
 letter-spacing:.5px;
 color:var(--rw-subtext);
@@ -493,23 +520,30 @@ border-bottom:1px solid var(--rw-border);
 }
 
 .ddsrpw-section-title{
-font-family:'Cormorant Garamond',serif;
-font-size:43px;
-font-weight:600;
-line-height:1;
+font-family:var(--rw-font-en);
+font-size:39px;
+font-weight:400;
+font-style:normal;
+line-height:1.1;
 letter-spacing:-1.2px;
 color:var(--rw-title);
 }
 
-.ddsrpw-section-title i{
-font-weight:500;
+.ddsrpw-wrap .ddsrpw-section-title i{
+font-family:inherit!important;
+font-size:inherit!important;
+font-weight:inherit!important;
+font-style:normal!important;
+line-height:inherit!important;
+letter-spacing:inherit;
+vertical-align:baseline!important;
 color:var(--rw-accent);
 }
 
 .ddsrpw-section-sub{
 margin-top:6px;
-font-family:'DM Mono',monospace;
-font-size:8px;
+font-family:var(--rw-font-en);
+font-size:9px;
 line-height:1.5;
 letter-spacing:1px;
 color:var(--rw-subtext);
@@ -517,17 +551,17 @@ color:var(--rw-subtext);
 
 .ddsrpw-memory-count{
 flex-shrink:0;
-font-family:'Cormorant Garamond',serif;
+font-family:var(--rw-font-en);
 font-size:30px;
-line-height:.8;
-font-weight:500;
+line-height:.9;
+font-weight:400;
 color:var(--rw-accent);
 text-align:right;
 }
 
 .ddsrpw-memory-count span{
-font-family:'DM Mono',monospace;
-font-size:8px;
+font-family:var(--rw-font-en);
+font-size:9px;
 letter-spacing:1px;
 color:var(--rw-subtext);
 }
@@ -593,7 +627,7 @@ outline:2px solid var(--rw-accent);
 outline-offset:-2px;
 }
 
-.ddsrpw-num{
+.ddsrpw-wrap .ddsrpw-num{
 display:flex;
 align-items:center;
 justify-content:center;
@@ -603,17 +637,22 @@ height:25px;
 border-radius:50%;
 background:var(--rw-number-bg);
 color:var(--rw-number-text);
-font-family:'DM Mono',monospace;
-font-size:10px;
+font-family:var(--rw-font-en)!important;
+font-size:11px!important;
 font-weight:400;
+font-style:normal;
 line-height:1;
+letter-spacing:0;
+font-variant-numeric:lining-nums tabular-nums!important;
+font-feature-settings:"lnum" 1,"onum" 0,"tnum" 1,"pnum" 0!important;
 }
 
 .ddsrpw-question-title{
 display:block;
 flex:1;
 min-width:0;
-font-size:13px;
+font-family:'Bai Jamjuree',sans-serif;
+font-size:14px;
 font-weight:500;
 line-height:1.45;
 color:var(--rw-text);
@@ -766,11 +805,11 @@ background:transparent!important;
 border:0!important;
 box-shadow:none!important;
 text-shadow:none!important;
-font-family:'Cormorant Garamond',serif;
-font-size:23px;
-font-weight:500;
+font-family:var(--rw-font-en)!important;
+font-size:22px;
+font-weight:400;
 font-style:italic;
-line-height:1.2;
+line-height:1.3;
 color:var(--rw-accent)!important;
 text-align:center!important;
 overflow-wrap:anywhere;
@@ -785,11 +824,11 @@ background:transparent!important;
 border:0!important;
 box-shadow:none!important;
 text-shadow:none!important;
-font-family:'DM Mono',monospace;
-font-size:8px;
+font-family:var(--rw-font-en)!important;
+font-size:9px;
 font-weight:400;
 line-height:1.5;
-letter-spacing:1px;
+letter-spacing:1.2px;
 color:var(--rw-subtext)!important;
 text-align:center!important;
 }
@@ -853,7 +892,7 @@ padding:11px;
 }
 
 .ddsrpw-script{
-font-size:24px;
+font-size:21px;
 }
 
 .ddsrpw-profile-info{
@@ -869,7 +908,7 @@ padding:12px;
 }
 
 .ddsrpw-wrapped-title{
-font-size:23px;
+font-size:22px;
 }
 
 .ddsrpw-wrap .ddsrpw-year{
@@ -895,21 +934,21 @@ font-size:14px;
 padding:24px 14px 20px;
 }
 
-.ddsrpw-header{
+.ddsrpw-wrap .ddsrpw-header{
 margin-bottom:24px;
 }
 
 .ddsrpw-heading{
-font-size:36px;
-letter-spacing:-1.2px;
+font-size:clamp(27px,8cqw,35px);
+letter-spacing:-1px;
 }
 
 .ddsrpw-edition{
-font-size:8px;
+font-size:9px;
 }
 
 .ddsrpw-subheading{
-font-size:8px;
+font-size:9px;
 letter-spacing:.7px;
 gap:8px;
 }
@@ -942,7 +981,7 @@ padding:14px 16px;
 }
 
 .ddsrpw-character-name{
-font-size:31px;
+font-size:29px;
 }
 
 .ddsrpw-wrapped-top{
@@ -962,11 +1001,11 @@ margin-top:27px;
 }
 
 .ddsrpw-section-title{
-font-size:37px;
+font-size:34px;
 }
 
 .ddsrpw-wrap .ddsrpw-farewell-ending .ddsrpw-ending-message{
-font-size:21px;
+font-size:20px;
 }
 }
 
@@ -993,6 +1032,6 @@ flex:0 0 auto;
 }
 
 .ddsrpw-heading{
-font-size:36px;
+font-size:clamp(27px,8vw,35px);
 }
 }
