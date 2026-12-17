@@ -227,7 +227,7 @@ gap:9px;
 width:100%;
 min-width:0;
 padding:14px;
-transform:translate(var(--hr-film-x,16px),5px) rotate(5deg);
+transform:translate(var(--hr-film-x,16px),var(--hr-film-y,5px)) rotate(5deg);
 transform-origin:center;
 background:
 radial-gradient(circle,var(--hr-frame) 68%,transparent 73%) top left/18px 18px repeat-x,
@@ -429,7 +429,7 @@ transform:translateX(5px);
 .ddshkissxmas-film{
 padding:11px;
 gap:7px;
-transform:translate(calc(var(--hr-film-x,16px) * .75),5px) rotate(5deg);
+transform:translate(calc(var(--hr-film-x,16px) * .75),var(--hr-film-y,5px)) rotate(5deg);
 background-size:
 14px 14px,
 14px 14px,
@@ -526,7 +526,7 @@ letter-spacing:0;
 .ddshkissxmas-film{
 padding:10px;
 gap:6px;
-transform:translate(calc(var(--hr-film-x,16px) * .5),3px) rotate(5deg);
+transform:translate(calc(var(--hr-film-x,16px) * .5),calc(var(--hr-film-y,5px) * .6)) rotate(5deg);
 }
 
 .ddshkissxmas-footer{
@@ -582,7 +582,7 @@ margin-top:calc(var(--hr-subtitle-gap,16px) * .6);
 
 .ddshkissxmas-film{
 padding:9px;
-transform:translate(calc(var(--hr-film-x,16px) * .375),3px) rotate(4deg);
+transform:translate(calc(var(--hr-film-x,16px) * .375),calc(var(--hr-film-y,5px) * .6)) rotate(4deg);
 }
 
 }
