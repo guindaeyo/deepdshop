@@ -148,7 +148,7 @@ grid-template-columns:minmax(0,1fr) var(--hr-film-width,39%);
 align-items:center;
 gap:0;
 width:100%;
-margin:0 0 35px;
+margin:0 0 20px;
 }
 
 .ddshkissxmas-heading{
@@ -227,7 +227,9 @@ gap:9px;
 width:100%;
 min-width:0;
 padding:14px;
-transform:translate(var(--hr-film-x,16px),var(--hr-film-y,5px)) rotate(5deg);
+align-self:start;
+margin-top:var(--hr-film-y,5px);
+transform:translateX(var(--hr-film-x,16px)) rotate(5deg);
 transform-origin:center;
 background:
 radial-gradient(circle,var(--hr-frame) 68%,transparent 73%) top left/18px 18px repeat-x,
@@ -419,7 +421,7 @@ height:25px;
 
 .ddshkissxmas-header{
 grid-template-columns:minmax(0,1fr) calc(var(--hr-film-width,39%) * .95);
-margin-bottom:28px;
+margin-bottom:18px;
 }
 
 .ddshkissxmas-heading{
@@ -429,7 +431,7 @@ transform:translateX(5px);
 .ddshkissxmas-film{
 padding:11px;
 gap:7px;
-transform:translate(calc(var(--hr-film-x,16px) * .75),var(--hr-film-y,5px)) rotate(5deg);
+transform:translateX(calc(var(--hr-film-x,16px) * .75)) rotate(5deg);
 background-size:
 14px 14px,
 14px 14px,
@@ -503,7 +505,7 @@ margin-bottom:20px;
 
 .ddshkissxmas-header{
 grid-template-columns:minmax(0,1fr) calc(var(--hr-film-width,39%) * .93);
-margin-bottom:26px;
+margin-bottom:16px;
 }
 
 .ddshkissxmas-name{
@@ -526,7 +528,8 @@ letter-spacing:0;
 .ddshkissxmas-film{
 padding:10px;
 gap:6px;
-transform:translate(calc(var(--hr-film-x,16px) * .5),calc(var(--hr-film-y,5px) * .6)) rotate(5deg);
+margin-top:calc(var(--hr-film-y,5px) * .6);
+transform:translateX(calc(var(--hr-film-x,16px) * .5)) rotate(5deg);
 }
 
 .ddshkissxmas-footer{
@@ -582,7 +585,7 @@ margin-top:calc(var(--hr-subtitle-gap,16px) * .6);
 
 .ddshkissxmas-film{
 padding:9px;
-transform:translate(calc(var(--hr-film-x,16px) * .375),calc(var(--hr-film-y,5px) * .6)) rotate(4deg);
+transform:translateX(calc(var(--hr-film-x,16px) * .375)) rotate(4deg);
 }
 
 }
