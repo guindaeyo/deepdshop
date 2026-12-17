@@ -266,23 +266,27 @@ inset:0;
 display:block;
 width:100%;
 height:100%;
+--hr-pan-x:clamp(0%,calc(50% - var(--hr-pan-input-x,0%)),100%);
+--hr-pan-y:clamp(0%,calc(50% - var(--hr-pan-input-y,0%)),100%);
+--hr-pan-travel:max(var(--hr-pan-input-x,0%),calc(0% - var(--hr-pan-input-x,0%)),var(--hr-pan-input-y,0%),calc(0% - var(--hr-pan-input-y,0%)));
+--hr-pan-extra:calc(min(100%,var(--hr-pan-travel) * 2) * clamp(0,var(--hr-pan-assist,1),1));
 background-size:cover;
-background-position:var(--hr-pan-x,50%) var(--hr-pan-y,50%);
+background-position:var(--hr-pan-x) var(--hr-pan-y);
 background-repeat:no-repeat;
-transform-origin:var(--hr-pan-x,50%) var(--hr-pan-y,50%);
-transform:scale(max(1,var(--hr-pan-zoom,1)));
+transform-origin:var(--hr-pan-x) var(--hr-pan-y);
+transform:scale(max(100%,calc(var(--hr-pan-zoom,1) * 100%),calc(100% + var(--hr-pan-extra))));
 }
 
 .ddshkissxmas-photo01{
---hr-pan-x:clamp(0%,calc(50% - var(--hr-photo01-x,0%)),100%);
---hr-pan-y:clamp(0%,calc(50% - var(--hr-photo01-y,0%)),100%);
+--hr-pan-input-x:var(--hr-photo01-x,0%);
+--hr-pan-input-y:var(--hr-photo01-y,0%);
 --hr-pan-zoom:var(--hr-photo01-zoom,1);
 background-image:var(--hr-photo01);
 }
 
 .ddshkissxmas-photo02{
---hr-pan-x:clamp(0%,calc(50% - var(--hr-photo02-x,0%)),100%);
---hr-pan-y:clamp(0%,calc(50% - var(--hr-photo02-y,0%)),100%);
+--hr-pan-input-x:var(--hr-photo02-x,0%);
+--hr-pan-input-y:var(--hr-photo02-y,0%);
 --hr-pan-zoom:var(--hr-photo02-zoom,1);
 background-image:var(--hr-photo02);
 }
