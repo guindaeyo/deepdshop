@@ -227,7 +227,7 @@ flex-direction:column;
 gap:8px;
 width:100%;
 min-width:0;
-padding:var(--hr-film-padding,17px);
+padding:var(--hr-film-padding,15px);
 align-self:start;
 margin-top:var(--hr-film-y,5px);
 transform:translateX(var(--hr-film-x,16px)) rotate(4deg);
