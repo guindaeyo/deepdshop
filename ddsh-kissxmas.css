@@ -227,7 +227,7 @@ flex-direction:column;
 gap:8px;
 width:100%;
 min-width:0;
-padding:var(--hr-film-padding,15px);
+padding:var(--hr-film-padding,17px);
 align-self:start;
 margin-top:var(--hr-film-y,5px);
 transform:translateX(var(--hr-film-x,16px)) rotate(4deg);
@@ -267,19 +267,24 @@ display:block;
 width:100%;
 height:100%;
 background-size:cover;
-background-position:center;
+background-position:var(--hr-pan-x,50%) var(--hr-pan-y,50%);
 background-repeat:no-repeat;
-transform-origin:center;
+transform-origin:var(--hr-pan-x,50%) var(--hr-pan-y,50%);
+transform:scale(max(1,var(--hr-pan-zoom,1)));
 }
 
 .ddshkissxmas-photo01{
+--hr-pan-x:clamp(0%,calc(50% - var(--hr-photo01-x,0%)),100%);
+--hr-pan-y:clamp(0%,calc(50% - var(--hr-photo01-y,0%)),100%);
+--hr-pan-zoom:var(--hr-photo01-zoom,1);
 background-image:var(--hr-photo01);
-transform:translate(var(--hr-photo01-x,0%),var(--hr-photo01-y,0%)) scale(var(--hr-photo01-zoom,1));
 }
 
 .ddshkissxmas-photo02{
+--hr-pan-x:clamp(0%,calc(50% - var(--hr-photo02-x,0%)),100%);
+--hr-pan-y:clamp(0%,calc(50% - var(--hr-photo02-y,0%)),100%);
+--hr-pan-zoom:var(--hr-photo02-zoom,1);
 background-image:var(--hr-photo02);
-transform:translate(var(--hr-photo02-x,0%),var(--hr-photo02-y,0%)) scale(var(--hr-photo02-zoom,1));
 }
 
 .ddshkissxmas-body{
