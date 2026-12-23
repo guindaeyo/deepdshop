@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&display=swap');
+
+.ddsh-polaroid-signature,.ddsh-polaroid-signature *{
+    box-sizing:border-box;
+}
+
+.ddsh-polaroid-signature{
+    position:relative;
+    isolation:isolate;
+    container-type:inline-size;
+    width:100%;
+    max-width:var(--ps-width,500px);
+    margin:0 auto;
+    padding:0 0 8px;
+    background:transparent;
+    text-align:center;
+    font-family:'Bai Jamjuree',sans-serif;
+    overflow-wrap:anywhere;
+}
+
+.ddsh-polaroid-signature .ddsh-ps-stage{
+    position:relative;
+    isolation:isolate;
+    width:100%;
+    aspect-ratio:1.75;
+}
+
+.ddsh-polaroid-signature .ddsh-ps-grid{
+    position:absolute;
+    z-index:0;
+    inset:0;
+    pointer-events:none;
+    opacity:var(--ps-grid-opacity);
+    -webkit-mask-image:radial-gradient(ellipse 58% 58% at 50% 50%,#000 25%,#000 47%,transparent 85%);
+    mask-image:radial-gradient(ellipse 58% 58% at 50% 50%,#000 25%,#000 47%,transparent 85%);
+}
+
+.ddsh-polaroid-signature .ddsh-ps-grid::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:var(--ps-grid);
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Crect width='7' height='7' fill='white'/%3E%3C/svg%3E") repeat;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Crect width='7' height='7' fill='white'/%3E%3C/svg%3E") repeat;
+    -webkit-mask-size:1.15cqw 1.15cqw;
+    mask-size:1.15cqw 1.15cqw;
+}
+
+.ddsh-polaroid-signature .ddsh-ps-photos{
+    position:absolute;
+    z-index:1;
+    top:26%;
+    left:10%;
+    right:10%;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:2.7%;
+    align-items:start;
+}
+
+.ddsh-polaroid-signature .ddsh-ps-card{
+    min-width:0;
+    padding:7.5% 7.5% 0;
+    border-radius:1px;
+    background:var(--ps-paper);
+}
+
+.ddsh-polaroid-signature .ddsh-ps-image{
+    position:relative;
+    width:100%;
+    aspect-ratio:1;
+    overflow:hidden;
+    background:var(--ps-photo);
+}
+
+.ddsh-polaroid-signature .ddsh-ps-image::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:var(--ps-image);
+    background-position:center;
+    background-repeat:no-repeat;
+    background-size:cover;
+    -webkit-filter:grayscale(100%);
+    filter:grayscale(100%);
+    transform:translate(var(--ps-x,0%),var(--ps-y,0%)) scale(var(--ps-zoom,1));
+    transform-origin:center;
+}
+
+.ddsh-polaroid-signature .ddsh-ps-label{
+    width:100%;
+    min-height:6cqw;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    padding:1.5cqw 0 .7cqw;
+    color:var(--ps-label);
+    font-family:'Cormorant Garamond','Bai Jamjuree',serif;
+    font-size:clamp(9px,3cqw,var(--ps-label-size,13px));
+    font-weight:500;
+    font-style:italic;
+    letter-spacing:.035em;
+    line-height:1.1;
+    text-align:left;
+    overflow-wrap:anywhere;
+}
+
+.ddsh-polaroid-signature .ddsh-ps-card:last-child .ddsh-ps-label{
+    justify-content:flex-end;
+    text-align:right;
+}
+
+.ddsh-polaroid-signature .ddsh-ps-star{
+    position:absolute;
+    z-index:2;
+    display:block;
+    width:var(--star-size);
+    aspect-ratio:1;
+    left:var(--star-x);
+    top:var(--star-y);
+    transform:rotate(var(--star-rotate));
+    pointer-events:none;
+}
+
+.ddsh-polaroid-signature .ddsh-ps-star::before,
+.ddsh-polaroid-signature .ddsh-ps-star::after{
+    content:"";
+    position:absolute;
+    inset:0;
+}
+
+.ddsh-polaroid-signature .ddsh-ps-star::before{
+    background:var(--ps-star);
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3Cmask id='cut' maskUnits='userSpaceOnUse' x='0' y='0' width='100' height='100' style='mask-type:luminance'%3E%3Crect width='100' height='100' fill='white'/%3E%3Cpath d='M50 21 59 41 81 44 65 57 70 80 50 68 30 80 35 57 19 44 41 41Z' fill='none' stroke='black' stroke-width='3.8' stroke-linejoin='miter'/%3E%3C/mask%3E%3C/defs%3E%3Cpath fill='white' mask='url(%23cut)' d='M50 2 64 34 99 38 73 62 80 98 50 80 19 98 26 62 1 38 36 34Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3Cmask id='cut' maskUnits='userSpaceOnUse' x='0' y='0' width='100' height='100' style='mask-type:luminance'%3E%3Crect width='100' height='100' fill='white'/%3E%3Cpath d='M50 21 59 41 81 44 65 57 70 80 50 68 30 80 35 57 19 44 41 41Z' fill='none' stroke='black' stroke-width='3.8' stroke-linejoin='miter'/%3E%3C/mask%3E%3C/defs%3E%3Cpath fill='white' mask='url(%23cut)' d='M50 2 64 34 99 38 73 62 80 98 50 80 19 98 26 62 1 38 36 34Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+
+.ddsh-polaroid-signature .ddsh-ps-star::after{
+    background:var(--ps-star-line,transparent);
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 21 59 41 81 44 65 57 70 80 50 68 30 80 35 57 19 44 41 41Z' fill='none' stroke='white' stroke-width='3.8' stroke-linejoin='miter'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 21 59 41 81 44 65 57 70 80 50 68 30 80 35 57 19 44 41 41Z' fill='none' stroke='white' stroke-width='3.8' stroke-linejoin='miter'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+
+.ddsh-polaroid-signature .ddsh-ps-s1{
+    --star-size:12%;
+    --star-x:22.5%;
+    --star-y:15%;
+    --star-rotate:-19deg;
+}
+
+.ddsh-polaroid-signature .ddsh-ps-s2{
+    --star-size:7%;
+    --star-x:69%;
+    --star-y:4%;
+    --star-rotate:17deg;
+}
+
+.ddsh-polaroid-signature .ddsh-ps-s3{
+    --star-size:9%;
+    --star-x:5%;
+    --star-y:48%;
+    --star-rotate:-19deg;
+}
+
+.ddsh-polaroid-signature .ddsh-ps-s4{
+    --star-size:7%;
+    --star-x:88%;
+    --star-y:43%;
+    --star-rotate:20deg;
+}
+
+.ddsh-polaroid-signature .ddsh-ps-s5{
+    --star-size:20%;
+    --star-x:62%;
+    --star-y:56%;
+    --star-rotate:-14deg;
+}
+
+.ddsh-polaroid-signature .ddsh-ps-s6{
+    --star-size:10%;
+    --star-x:31%;
+    --star-y:80%;
+    --star-rotate:14deg;
+}
