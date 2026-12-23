@@ -9,7 +9,7 @@
     width:100%;
     max-width:680px;
     margin:0 auto;
-    padding:0px clamp(14px,5vw,42px) 15px;
+    padding:0px clamp(14px,5vw,42px) 30px;
     background:var(--pn-paper);
     color:var(--pn-text);
     font-family:'Bai Jamjuree',sans-serif;
@@ -24,6 +24,7 @@
     aspect-ratio:1.32;
     container-type:inline-size;
     isolation:isolate;
+    margin-top:-5%;
 }
 
 .ddsh-skippingst-ink{
