@@ -7,9 +7,9 @@
     isolation:isolate;
     container-type:inline-size;
     width:100%;
-    max-width:620px;
+    max-width:680px;
     margin:0 auto;
-    padding:38px clamp(14px,5vw,42px) 32px;
+    padding:0px clamp(14px,5vw,42px) 15px;
     background:var(--pn-paper);
     color:var(--pn-text);
     font-family:'Bai Jamjuree',sans-serif;
@@ -29,8 +29,8 @@
 .ddsh-skippingst-ink{
     position:absolute;
     z-index:3;
-    top:0%;
-    left:20%;
+    top:17%;
+    left:-5%;
     width:27%;
     height:21.6%;
     background:var(--pn-ink);
@@ -173,7 +173,7 @@
 
 .ddsh-skippingst-roleplay{
     position:relative;
-    margin-top:5px;
+    margin-top:30px;
     padding:24px 2px 28px;
     min-height:230px;
     color:var(--pn-text);
