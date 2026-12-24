@@ -17,12 +17,28 @@
     background-color:transparent;
     background-image:
         radial-gradient(circle at 1px 1px,var(--backfm-dot) .8px,transparent 1px),
+        radial-gradient(circle at 1px 1px,var(--backfm-dot) .8px,transparent 1px),
         linear-gradient(to right,var(--backfm-grid) 1px,transparent 1px),
-        linear-gradient(to bottom,var(--backfm-grid) 1px,transparent 1px);
+        linear-gradient(to bottom,var(--backfm-grid) 1px,transparent 1px),
+        linear-gradient(var(--backfm-grid),var(--backfm-grid));
     background-size:
         var(--backfm-grid-size) var(--backfm-grid-size),
+        var(--backfm-grid-size) 2px,
         var(--backfm-grid-size) var(--backfm-grid-size),
-        var(--backfm-grid-size) var(--backfm-grid-size);
+        var(--backfm-grid-size) var(--backfm-grid-size),
+        100% 1px;
+    background-position:
+        left top,
+        left bottom,
+        left top,
+        left top,
+        left bottom;
+    background-repeat:
+        repeat,
+        repeat-x,
+        repeat,
+        repeat,
+        no-repeat;
 }
 
 .ddsh-backfm-name{
