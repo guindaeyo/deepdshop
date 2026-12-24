@@ -1,0 +1,307 @@
+@import url('https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+
+.ddsh-polaroz,.ddsh-polaroz *{
+    box-sizing:border-box;
+}
+
+.ddsh-polaroz{
+    --pz-grid-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Crect width='7' height='7' fill='white'/%3E%3C/svg%3E");
+    position:relative;
+    isolation:isolate;
+    container-type:inline-size;
+    width:100%;
+    max-width:var(--pz-width,650px);
+    margin:0 auto;
+    padding:0;
+    background:transparent;
+    font-family:'Bai Jamjuree',sans-serif;
+    overflow-wrap:anywhere;
+}
+
+.ddsh-polaroz .ddsh-polaroz-stage{
+    position:relative;
+    width:100%;
+    aspect-ratio:1.75;
+}
+
+.ddsh-polaroz .ddsh-polaroz-grid{
+    position:absolute;
+    z-index:0;
+    inset:0 0 -8cqw;
+    pointer-events:none;
+    opacity:var(--pz-grid-opacity);
+    -webkit-mask-image:radial-gradient(ellipse 58% 58% at 50% 50%,#000 25%,#000 47%,transparent 85%);
+    mask-image:radial-gradient(ellipse 58% 58% at 50% 50%,#000 25%,#000 47%,transparent 85%);
+}
+
+.ddsh-polaroz .ddsh-polaroz-grid::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:var(--pz-grid);
+    -webkit-mask:var(--pz-grid-mask) repeat;
+    mask:var(--pz-grid-mask) repeat;
+    -webkit-mask-size:1.15cqw 1.15cqw;
+    mask-size:1.15cqw 1.15cqw;
+}
+
+.ddsh-polaroz .ddsh-polaroz-photos{
+    position:absolute;
+    z-index:1;
+    top:26%;
+    left:10%;
+    right:10%;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:2.7%;
+    align-items:start;
+}
+
+.ddsh-polaroz .ddsh-polaroz-card{
+    min-width:0;
+    padding:7.5% 7.5% 0;
+    border-radius:1px;
+    background:var(--pz-paper);
+}
+
+.ddsh-polaroz .ddsh-polaroz-image{
+    position:relative;
+    width:100%;
+    aspect-ratio:1;
+    overflow:hidden;
+    background:var(--pz-photo);
+}
+
+.ddsh-polaroz .ddsh-polaroz-image::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:var(--pz-image);
+    background-position:center;
+    background-repeat:no-repeat;
+    background-size:cover;
+    -webkit-filter:grayscale(var(--pz-gray,100%));
+    filter:grayscale(var(--pz-gray,100%));
+    transform:translate(var(--pz-x,0%),var(--pz-y,0%)) scale(var(--pz-zoom,1));
+    transform-origin:center;
+}
+
+.ddsh-polaroz .ddsh-polaroz-label{
+    width:100%;
+    min-height:6cqw;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    padding:1.5cqw 0 .7cqw;
+    color:var(--pz-label);
+    font-family:'Cormorant Garamond','Bai Jamjuree',serif;
+    font-size:clamp(9px,3cqw,var(--pz-label-size,13px));
+    font-weight:500;
+    font-style:italic;
+    letter-spacing:.035em;
+    line-height:1.1;
+    text-align:left;
+    overflow-wrap:anywhere;
+}
+
+.ddsh-polaroz .ddsh-polaroz-card:last-child .ddsh-polaroz-label{
+    justify-content:flex-end;
+    text-align:right;
+}
+
+.ddsh-polaroz .ddsh-polaroz-star{
+    position:absolute;
+    z-index:2;
+    display:block;
+    width:var(--pz-star-size);
+    aspect-ratio:1;
+    left:var(--pz-star-x);
+    top:var(--pz-star-y);
+    transform:rotate(var(--pz-star-rotate));
+    pointer-events:none;
+}
+
+.ddsh-polaroz .ddsh-polaroz-star::before,
+.ddsh-polaroz .ddsh-polaroz-star::after{
+    content:"";
+    position:absolute;
+    inset:0;
+}
+
+.ddsh-polaroz .ddsh-polaroz-star::before{
+    --pz-star-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3Cmask id='cut' maskUnits='userSpaceOnUse' x='0' y='0' width='100' height='100' style='mask-type:luminance'%3E%3Crect width='100' height='100' fill='white'/%3E%3Cpath d='M50 21 59 41 81 44 65 57 70 80 50 68 30 80 35 57 19 44 41 41Z' fill='none' stroke='black' stroke-width='3.8' stroke-linejoin='miter'/%3E%3C/mask%3E%3C/defs%3E%3Cpath fill='white' mask='url(%23cut)' d='M50 2 64 34 99 38 73 62 80 98 50 80 19 98 26 62 1 38 36 34Z'/%3E%3C/svg%3E");
+    background:var(--pz-star);
+    -webkit-mask:var(--pz-star-mask) center/100% 100% no-repeat;
+    mask:var(--pz-star-mask) center/100% 100% no-repeat;
+}
+
+.ddsh-polaroz .ddsh-polaroz-star::after{
+    --pz-star-outline:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 21 59 41 81 44 65 57 70 80 50 68 30 80 35 57 19 44 41 41Z' fill='none' stroke='white' stroke-width='3.8' stroke-linejoin='miter'/%3E%3C/svg%3E");
+    background:var(--pz-star-line,transparent);
+    -webkit-mask:var(--pz-star-outline) center/100% 100% no-repeat;
+    mask:var(--pz-star-outline) center/100% 100% no-repeat;
+}
+
+.ddsh-polaroz .ddsh-polaroz-s1{
+    --pz-star-size:12%;
+    --pz-star-x:22.5%;
+    --pz-star-y:15%;
+    --pz-star-rotate:-19deg;
+}
+
+.ddsh-polaroz .ddsh-polaroz-s2{
+    --pz-star-size:7%;
+    --pz-star-x:69%;
+    --pz-star-y:4%;
+    --pz-star-rotate:17deg;
+}
+
+.ddsh-polaroz .ddsh-polaroz-s3{
+    --pz-star-size:9%;
+    --pz-star-x:5%;
+    --pz-star-y:48%;
+    --pz-star-rotate:-19deg;
+}
+
+.ddsh-polaroz .ddsh-polaroz-s4{
+    --pz-star-size:7%;
+    --pz-star-x:88%;
+    --pz-star-y:43%;
+    --pz-star-rotate:20deg;
+}
+
+.ddsh-polaroz .ddsh-polaroz-s5{
+    --pz-star-size:20%;
+    --pz-star-x:62%;
+    --pz-star-y:56%;
+    --pz-star-rotate:-14deg;
+}
+
+.ddsh-polaroz .ddsh-polaroz-s6{
+    --pz-star-size:10%;
+    --pz-star-x:31%;
+    --pz-star-y:80%;
+    --pz-star-rotate:14deg;
+}
+
+.ddsh-polaroz .ddsh-polaroz-content{
+    position:relative;
+    z-index:1;
+    width:80%;
+    min-width:0;
+    margin:-5cqw auto 0;
+    padding:9cqw 2.5cqw 2.5cqw;
+    background:linear-gradient(to bottom,transparent 0%,var(--pz-paper) 9cqw);
+    border-radius:1px;
+}
+
+.ddsh-polaroz .ddsh-polaroz-name{
+    display:flex;
+    align-items:center;
+    gap:3cqw;
+    min-width:0;
+    padding:1cqw .5cqw .7cqw;
+    color:var(--pz-name);
+    font-family:'Cormorant Garamond','Bai Jamjuree',serif;
+    font-size:clamp(23px,6.2cqw,var(--pz-name-size,40px));
+    font-weight:600;
+    font-style:italic;
+    letter-spacing:.02em;
+    line-height:1.15;
+    text-align:left;
+}
+
+.ddsh-polaroz .ddsh-polaroz-name-text{
+    flex:1 1 0;
+    min-width:0;
+    overflow-wrap:anywhere;
+}
+
+.ddsh-polaroz .ddsh-polaroz-name-mark{
+    flex:0 1 auto;
+    min-width:0;
+    max-width:40%;
+    color:var(--pz-mark);
+    font-family:'Cormorant Garamond','Bai Jamjuree',serif;
+    font-size:clamp(10px,4.2cqw,var(--pz-mark-size,18px));
+    font-weight:600;
+    font-style:normal;
+    line-height:1.6;
+    text-align:right;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    transform:translateY(7px);
+}
+
+.ddsh-polaroz .ddsh-polaroz-name-mark:empty{
+    display:none;
+}
+
+.ddsh-polaroz .ddsh-polaroz-roleplay{
+    min-width:0;
+    min-height:200px;
+    padding:clamp(15px,3.5cqw,24px);
+    background:var(--pz-content-bg);
+    border-top:1px solid var(--pz-border);
+    color:var(--pz-text);
+    font-size:var(--pz-rp-size,15px);
+    font-weight:400;
+    line-height:1.6;
+    text-align:justify;
+    text-align-last:left;
+    overflow-wrap:anywhere;
+}
+
+.ddsh-polaroz .ddsh-polaroz-note{
+    min-width:0;
+    margin:2cqw 0 0;
+    padding:2cqw .5cqw .75cqw;
+    background:var(--pz-note-bg);
+    border-top:1px dashed var(--pz-border);
+    color:var(--pz-note-text);
+    font-size:var(--pz-note-size,13px);
+    font-weight:400;
+    line-height:1.65;
+    text-align:left;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+.ddscreo-credit.ddsh-polaroz-credit{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+    margin:5px auto 0;
+    padding:0;
+    line-height:10px;
+}
+
+.ddscreo-credit.ddsh-polaroz-credit span{
+    width:11px;
+    height:10px;
+    display:block;
+    overflow:hidden;
+    white-space:nowrap;
+    color:#999999;
+    font-family:'Bai Jamjuree',sans-serif;
+    font-size:7px;
+    font-weight:400;
+    line-height:10px;
+    letter-spacing:.7px;
+    text-align:left;
+    font-style:italic;
+    cursor:help;
+    user-select:none;
+    -webkit-user-select:none;
+    transition:width .35s ease;
+}
+
+.ddscreo-credit.ddsh-polaroz-credit span::before{
+    content:"✦ deepdeepsleepfranklin";
+    display:block;
+}
+
+.ddscreo-credit.ddsh-polaroz-credit span:hover{
+    width:110px;
+}
